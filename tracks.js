@@ -19,7 +19,14 @@ window.BACHATA_TRACKS = [
 		  startBeat: 92,
 		  beats: 4
 		}
-	]
+	],
+	stems: {
+		bass: 'el_merengue/stems/Bass.mp3',
+		bongo: 'el_merengue/stems/Bongo.mp3',
+		guira: 'el_merengue/stems/Guira.mp3',
+		other: 'el_merengue/stems/Other.mp3',
+		vocals: 'el_merengue/stems/Vocals.mp3'
+	}
   },
   {
     id: 'luna',
@@ -41,7 +48,14 @@ window.BACHATA_TRACKS = [
     ready: true,
     segments: [
 		{"type": "normal", "beats": 16}
-	]
+	],
+	stems: {
+		bass: 'mojito/stems/Bass.mp3',
+		bongo: 'mojito/stems/Bongo.mp3',
+		guira: 'mojito/stems/Guira.mp3',
+		other: 'mojito/stems/Other.mp3',
+		vocals: 'mojito/stems/Vocals.mp3'
+	}
   },
   {
     id: 'solo-mia',

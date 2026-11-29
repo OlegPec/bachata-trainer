@@ -6,29 +6,6 @@
 // ready: true ставь только после проверки BPM, начала музыкального «раз» и структуры.
 window.BACHATA_TRACKS = [
   {
-    id: 'el-merengue',
-    title: 'DJ Tronky, Manny Rod — El Merengue (Bachata Version)',
-    file: 'DJ Tronky, Manny Rod — El Merengue (Bachata Version) (90s).mp3',
-    file_full: 'DJ Tronky, Manny Rod — El Merengue (Bachata Version).mp3',
-    bpm: 124.1,
-    offset: 0.12,
-    ready: true,
-    segments: [],
-	accents: [
-		{
-		  startBeat: 92,
-		  beats: 4
-		}
-	],
-	stems: {
-		bass: 'el_merengue/stems/Bass.mp3',
-		bongo: 'el_merengue/stems/Bongo.mp3',
-		guira: 'el_merengue/stems/Guira.mp3',
-		other: 'el_merengue/stems/Other.mp3',
-		vocals: 'el_merengue/stems/Vocals.mp3'
-	}
-  },
-  {
     id: 'luna',
     title: 'Román, DJ Khalid — LUNA (Bachata Version)',
     file: 'Román, DJ Khalid — LUNA (Bachata Version) (90s).mp3',

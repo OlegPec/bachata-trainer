@@ -25,7 +25,9 @@
     const offset = variant.key!=='file' && overrideOffset!==undefined && overrideOffset!==null && overrideOffset!=='' && Number.isFinite(Number(overrideOffset)) ? Number(overrideOffset) : Number(track.offset);
     const segments = variant.key!=='file' && Array.isArray(track[variant.segmentsKey]) ? track[variant.segmentsKey] : track.segments;
     const accents = variant.key!=='file' && Array.isArray(track[variant.accentsKey]) ? track[variant.accentsKey] : track.accents;
-    return Object.assign({}, track, {file:filename(track,key),offset,segments,accents});
+    const sectionKey = variant.key==='file_full'?'sections_full':variant.key==='file_guitar'?'sections_guitar':variant.key==='file_full_guitar'?'sections_full_guitar':'sections';
+    const sections = variant.key!=='file' && Array.isArray(track[sectionKey]) ? track[sectionKey] : track.sections;
+    return Object.assign({}, track, {file:filename(track,key),offset,segments,accents,sections});
   }
   return {VARIANTS, getDefinition, filename, available, has, timing};
 });

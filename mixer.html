@@ -8,10 +8,16 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 30% -10%,#29233c,#0e1119 60%);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#f6f7fb}
 main{max-width:860px;margin:auto;padding:16px 16px 35px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}h1{font-size:21px;letter-spacing:-.03em;margin:0}a{color:#d8cbff;text-decoration:none}.nav{display:flex;gap:12px;font-size:13px;flex-wrap:wrap}.muted{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0}.choose{display:grid;grid-template-columns:1fr 180px;gap:9px}label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}select,input[type=number]{background:#121723;border:1px solid #444d61;color:#f6f7fc;padding:9px;border-radius:9px;font:inherit;width:100%;min-width:0}button{font:inherit;border:0;border-radius:9px;background:var(--violet);color:#191223;font-weight:750;padding:9px 12px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button.secondary{color:#e8eaf3;background:#343c50}button.on{color:#09291e;background:var(--mint)}button.silenced{background:#e8a77a;color:#27180e}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-.transport{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}.transport button{padding:9px 14px}.master-control{margin-left:auto;display:flex;flex-direction:column;gap:3px;min-width:135px;max-width:180px;flex:1}.master-control label{margin:0;white-space:nowrap}.master-control input{width:100%;margin:0}input[type=range]{accent-color:var(--violet)}.seek{width:100%;height:13px;margin:12px 0 0}.time{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.transport{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}.transport button{padding:9px 14px}.master-control{margin-left:auto;display:flex;flex-direction:column;gap:3px;min-width:135px;max-width:180px;flex:1}.master-control label{margin:0;white-space:nowrap}.master-control input{width:100%;margin:0}#songSearch{width:100%;margin-bottom:6px;border-radius:9px;background:#121723;border:1px solid #444d61;color:#f6f7fc;padding:9px;font:inherit;min-width:0}
+.song-picker-row{display:flex;gap:6px;min-width:0}
+.song-picker-row select{flex:1;min-width:0}
+.song-picker-row #shareSong{flex-shrink:0;white-space:nowrap;padding:8px 10px;font-size:12px}
+.picker-hint{display:block;color:var(--muted);font-size:11px;min-height:13px;margin-top:3px}
+.song-picker{min-width:0}
+input[type=range]{accent-color:var(--violet)}.seek{width:100%;height:13px;margin:12px 0 0}.time{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
 .countbar{position:sticky;top:0;z-index:5;background:rgba(17,21,32,.97);border:1px solid #44405f;border-radius:13px;padding:9px 12px;box-shadow:0 6px 18px #090a0d40;backdrop-filter:blur(8px);margin:10px 0}.counttop{display:flex;gap:16px;align-items:center}.number{font-size:58px;font-weight:850;line-height:1;width:68px;text-align:center;flex-shrink:0;color:var(--mint);font-variant-numeric:tabular-nums}.number.appendix{color:var(--gold)}.countinfo{flex:1;min-width:0}.countinfo strong{font-size:14px;font-weight:760}.countinfo small{display:block;color:var(--muted);font-size:12px}.section-label{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:7px;background:#302744;color:#dbc7ff;font-weight:700;font-size:11px}.section-label.unmarked{background:transparent;color:var(--muted);padding-left:0}.beats{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:7px}.beat{border-radius:5px;text-align:center;background:#252b3b;color:#b9c3d6;padding:3px 0;font-weight:700;font-size:12px}.beat.active{background:var(--mint);color:#0a231b}.beat.appendix{background:var(--gold);color:#291c05}.beat.hidden-beat{opacity:.15}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.heading{margin:0;font-size:16px;letter-spacing:-.01em}.helper{font-size:12px;color:var(--muted);margin:4px 0 0}.stemlist{margin:9px 0 0}.stem{padding:10px 0;border-bottom:1px solid #333949}.stem:last-child{border-bottom:0;padding-bottom:1px}.stem-main{display:grid;grid-template-columns:minmax(92px,1fr) 40px 40px minmax(75px,1.3fr) 34px;gap:6px;align-items:center}.stemtitle{display:flex;align-items:center;gap:5px;min-width:0;font-weight:700;font-size:13px}.stemtitle span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stem-main button{padding:6px 0;font-size:12px;background:#363d51;color:#f2f4ff}.stem-main button.on{background:var(--mint);color:#06261b}.stem-main button.silenced{background:#e7ad89;color:#241407}.stem-main input{width:100%;min-width:0}.percent{text-align:right;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.stem-notes{display:grid;grid-template-columns:92px repeat(8,1fr);gap:4px;align-items:center;margin-top:5px}.stem-notes .little{font-size:10px;color:#8896af}.stem-axis{margin-top:8px;margin-bottom:1px}.stem-axis span:not(.little){font-size:10px;color:#8794ad;text-align:center}.dot{height:20px;display:grid;place-items:center;border-radius:4px;color:#79879e;background:#151b27}.dot.sounding{color:var(--mint);background:rgba(82,226,181,.10)}.dot.silent{color:#657084}.dot.sustain{color:#c7a6ff;background:rgba(167,139,250,.16)}.dot.cursor{box-shadow:inset 0 0 0 1px #636d82}.dot.now{outline:1px solid var(--mint);outline-offset:1px}.dot.appendix-absent{opacity:.1}
+.stem-notes{display:grid;grid-template-columns:92px repeat(8,1fr);gap:4px;align-items:center;margin-top:5px}.stem-notes .little{font-size:10px;color:#8896af}.stem-axis{margin-top:8px;margin-bottom:1px}.stem-axis span:not(.little){font-size:10px;color:#8794ad;text-align:center}.dot{height:13px;display:grid;place-items:center;border-radius:4px;color:#79879e;background:#151b27}.dot.sounding{color:var(--mint);background:rgba(82,226,181,.10)}.dot.silent{color:#657084}.dot.sustain{color:#c7a6ff;background:rgba(167,139,250,.16)}.dot.cursor{box-shadow:inset 0 0 0 1px #636d82}.dot.now{outline:1px solid var(--mint);outline-offset:1px}.dot.appendix-absent{opacity:.1}
 #status{font-size:12px;color:#c7d0de;min-height:18px;margin:9px 0 0}
 @media(max-width:600px){main{padding:9px 9px 25px}header{margin-bottom:6px;gap:8px}h1{font-size:18px}.nav{font-size:12px;gap:9px}.card{padding:10px;margin:8px 0}.choose{grid-template-columns:1fr 115px;gap:7px}.choose select{padding:8px 6px;font-size:13px}.transport{margin-top:9px}.transport button{padding:8px 12px}.countbar{padding:6px 9px;margin:7px 0}.counttop{gap:7px}.number{font-size:46px;width:50px}.countinfo strong{font-size:12px}.beats{margin-top:3px}.beat{padding:2px 0}.stem{padding:8px 0}.stem-main{grid-template-columns:minmax(82px,1fr) 32px 32px minmax(55px,1.1fr) 31px;gap:4px}.stemtitle{font-size:12px}.stem-main button{padding:5px 0;font-size:11px}.stem-notes{grid-template-columns:82px repeat(8,1fr);gap:3px;margin-top:3px}.master-control{min-width:118px;max-width:180px}.master-control label{font-size:11px}}
 
@@ -41,9 +47,17 @@ main{max-width:860px;margin:auto;padding:16px 16px 35px}header{display:flex;just
 </style>
 </head>
 <body><main>
-<header><h1>🎚 Bachata Mixer</h1><nav class="nav"><a href="index.html">Обучение</a><a href="exam.html">Экзамен</a></nav></header>
+<header><h1>🎚 Bachata Mixer</h1><nav class="nav"><a href="index.html">Обучение</a><a href="exam.html">Экзамен</a><a href="admin.html">Разметка</a></nav></header>
 <section class="card" aria-label="Плеер">
- <div class="choose"><div><label for="song">Песня</label><select id="song"></select></div><div><label for="variant">Версия</label><select id="variant"></select></div></div>
+ <div class="choose">
+  <div class="song-picker">
+    <label for="songSearch">Поиск песни</label>
+    <input id="songSearch" type="search" placeholder="Название или исполнитель" autocomplete="off" aria-label="Поиск песни">
+    <div class="song-picker-row"><select id="song" aria-label="Выбрать песню"></select><button id="shareSong" type="button" class="secondary" disabled title="Копировать ссылку на эту песню">🔗 Ссылка</button></div>
+    <span id="songMatches" class="picker-hint" role="status" aria-live="polite"></span>
+  </div>
+  <div><label for="variant">Версия</label><select id="variant"></select></div>
+</div>
  <div class="transport">
   <button id="play" disabled>▶ Слушать</button>
   <button id="pause" class="secondary" disabled>Ⅱ</button>
@@ -55,13 +69,63 @@ main{max-width:860px;margin:auto;padding:16px 16px 35px}header{display:flex;just
 </section>
 <section class="countbar" aria-label="Текущий музыкальный счёт"><div class="counttop"><span id="count" class="number">—</span><div class="countinfo"><strong id="square">Выбери песню</strong><small id="eighth">Счёт общий для всех инструментов</small><span id="songSection" class="section-label unmarked">Часть песни не размечена</span><div class="beats" id="digits"></div></div></div>
 <div id="sectionTimeline" aria-label="Шкала всех частей песни"></div></section>
-<section class="card"><div class="row"><h2 class="heading">Инструменты</h2><span id="stemCount" class="muted small"></span></div><p class="helper">M — выключить ; S — соло ; ползунок — громкость. ● новая атака ; ≋ звучание / эхо ; · тишина ; – не размечено. Тонкая рамка — текущий счёт, не удар инструмента.</p><div class="stem-notes stem-axis"><span class="little">Счёт</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div id="stems" class="stemlist"></div></section>
+<section class="card"><div class="row"><h2 class="heading">Инструменты</h2><span id="stemCount" class="muted small"></span></div><p class="helper">M — выключить · S — соло · ползунок — громкость. ● новая атака · ≋ звучание / эхо · · тишина · – не размечено. Тонкая рамка — текущий счёт, не удар инструмента.</p><div class="stem-notes stem-axis"><span class="little">Счёт</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div id="stems" class="stemlist"></div></section>
 </main>
 <script src="tracks.js"></script>
 <script src="songs.js"></script><script src="song-loader.js"></script><script src="mixer-engine.js"></script><script src="instrument-patterns.js"></script><script src="song-sections.js"></script><script src="song-timeline.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), E=window.BachataMixerEngine, IP=window.BachataInstrumentPatterns, SS=window.BachataSongSections;
+// Ссылка содержит только ID песни и необязательную версию: музыка и настройки остаются в каталоге.
+function requestedSongId(){
+  const params=new URLSearchParams(location.search);
+  return params.get('song')||params.get('track')||'';
+}
+function requestedVersion(){return new URLSearchParams(location.search).get('variant')||'';}
+function canonicalVariant(raw){
+  return ({short:'file',full:'file_full',guitar:'file_guitar',full_guitar:'file_full_guitar'})[raw]||raw;
+}
+function linkVariant(key){
+  return ({file:'short',file_full:'full',file_guitar:'guitar',file_full_guitar:'full_guitar'})[key]||'short';
+}
+function songUrl(file, songId, variant){
+  const url=new URL(file,location.href);
+  url.searchParams.set('song',songId);
+  if(variant && variant!=='short')url.searchParams.set('variant',variant);
+  else url.searchParams.delete('variant');
+  url.hash='';return url;
+}
+function updateSongUrl(songId,variant){
+  if(!songId)return;
+  if(location.protocol!=='file:'){
+    const next=songUrl(location.href,songId,variant);
+    try{history.replaceState(null,'',next.pathname+next.search+next.hash)}catch(_){}
+  }
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const source=a.getAttribute('href');
+    const pathname=new URL(source,location.href).pathname;
+    if(!['mixer.html','index.html'].includes(pathname.split('/').pop()))return;
+    // Не меняем ссылки на результат, экзамен и админку.
+    a.href=songUrl(source,songId,variant).href;
+  });
+}
+async function copySongUrl(songId,variant){
+  if(!songId)return false;
+  // Локально создаём ссылку на опубликованный GitHub Pages, не на file://.
+  const source=location.protocol==='file:'
+    ? new URL('mixer.html','https://OlegPec.github.io/bachata-trainer/').href
+    : location.href;
+  const url=songUrl(source,songId,variant).href;
+  try{await navigator.clipboard.writeText(url);return true;}catch(_){}
+  // Резервный способ для браузеров без доступа к Clipboard API.
+  const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';
+  document.body.append(field);field.select();
+  let done=false;try{done=document.execCommand('copy')}catch(_){}
+  field.remove();
+  if(!done)window.prompt('Скопируй публичную ссылку на песню:',url);
+  return done;
+}
+
 const ST=window.BachataSectionTimeline;
 const sectionTimeline=ST.create($('sectionTimeline'));
 function audioFileUrl(file){let path=String(file).replace(/\\/g,'/').replace(/^(?:\.\/)?audio\//i,'').replace(/^\/+/, '');return './audio/'+path.split('/').map(encodeURIComponent).join('/');}
@@ -89,8 +153,35 @@ function updateClock(){
 }
 function startTick(){if(frame!==null)cancelAnimationFrame(frame);frame=requestAnimationFrame(updateClock)}
 function closeCurrent(){sectionTimeline.set([],0,NaN,0);loadingId++;ready=false;mixer.close();if(frame!==null)cancelAnimationFrame(frame);frame=null;stemRows.clear();lastMarkKey='';$('stems').replaceChildren();['play','pause','restart','seek'].forEach(id=>$(id).disabled=true);$('seek').value=0;$('current').textContent='00:00';$('duration').textContent='00:00'}
-function chooseSong(){closeCurrent();track=allTracks.find(t=>t.id===$('song').value)||allTracks[0]||null;if(!track){status('В каталоге пока нет песен с дорожками.');return}
- $('variant').replaceChildren();for(const [v,label] of [['short','Короткая'],['full','Полная']])if(E.activeStems(track,v).length){let o=document.createElement('option');o.value=v;o.textContent=label;$('variant').append(o)}version=$('variant').value;updateClock();void load()}
+function searchMatches(){
+  const q=$('songSearch').value.trim().toLocaleLowerCase('ru');
+  return allTracks.filter(t=>String(t.title).toLocaleLowerCase('ru').includes(q));
+}
+function renderSongOptions(){
+  const matches=searchMatches(), chosenId=track?.id||$('song').value;
+  const select=$('song'); select.replaceChildren();
+  if(!matches.length){
+    const opt=document.createElement('option');opt.value='';opt.textContent='Ничего не найдено';select.append(opt);select.disabled=true;
+  }else{
+    select.disabled=false;
+    if(!matches.some(t=>t.id===chosenId)){
+      const opt=document.createElement('option');opt.value='';opt.textContent='Выберите найденную песню';opt.selected=true;opt.disabled=true;select.append(opt);
+    }
+    for(const t of matches){const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.title;select.append(opt);}
+    if(matches.some(t=>t.id===chosenId))select.value=chosenId;
+  }
+  $('songMatches').textContent='Найдено: '+matches.length+' из '+allTracks.length;
+}
+function chooseSong(preferredVersion=''){
+  const id=$('song').value;
+  const found=allTracks.find(t=>t.id===id);
+  if(!found)return;
+  closeCurrent();track=found;
+ $('variant').replaceChildren();for(const [v,label] of [['short','Короткая'],['full','Полная']])if(E.activeStems(track,v).length){let o=document.createElement('option');o.value=v;o.textContent=label;$('variant').append(o)}version=(preferredVersion==='full'||preferredVersion==='file_full')&&E.activeStems(track,'full').length?'full':$('variant').value;
+ $('variant').value=version;
+ updateSongUrl(track.id,version);
+ $('shareSong').disabled=false;
+ updateClock();void load()}
 async function readFile(file){const res=await fetch(audioFileUrl(file));if(!res.ok)throw Error('Не найден audio/'+file+' (HTTP '+res.status+')');return res.arrayBuffer()}
 function renderStems(){stemRows.clear();$('stems').replaceChildren();$('stemCount').textContent=group().length+' дорожек';for(const s of group()){
   const row=document.createElement('div');row.className='stem';const top=document.createElement('div');top.className='stem-main';const name=document.createElement('div');name.className='stemtitle';const sym=document.createElement('span');sym.textContent=s.symbol;const t=document.createElement('span');t.textContent=s.label;name.append(sym,t);
@@ -100,9 +191,32 @@ function renderStems(){stemRows.clear();$('stems').replaceChildren();$('stemCoun
   const notes=document.createElement('div');notes.className='stem-notes';const label=document.createElement('span');label.className='little';label.textContent='Счёты →';notes.append(label);const dots=[];for(let i=0;i<8;i++){let d=document.createElement('span');d.className='dot';d.textContent='–';d.setAttribute('aria-label','Доля '+(i+1));notes.append(d);dots.push(d)};stemRows.set(s.key,dots);row.append(top,notes);$('stems').append(row);
  }lastMarkKey='';updateClock()}
 async function load(){if(!track)return;const id=++loadingId;ready=false;mixer.close();['play','pause','restart','seek'].forEach(key=>$(key).disabled=true);const stems=Object.fromEntries(group().map(s=>[s.key,s.file]));status('Загрузка '+group().length+' дорожек…');try{let ok=await mixer.load(stems,fileMode?audioFileUrl:readFile,(done,total)=>{if(id===loadingId)status('Загрузка '+done+' / '+total)});if(!ok||id!==loadingId)return;mixer.setMaster(Number($('master').value)/100);ready=true;sectionTimeline.set(ST.chooseSections(track,version),mixer.duration,setting().bpm,setting().offset);renderStems();$('duration').textContent=fmt(mixer.duration);['play','pause','restart','seek'].forEach(key=>$(key).disabled=false);status('Готово. Нажми «Слушать».')}catch(err){if(id===loadingId)status('Ошибка загрузки: '+err.message)}}
-$('song').onchange=chooseSong;$('variant').onchange=()=>{closeCurrent();version=$('variant').value;updateClock();void load()};
+$('songSearch').addEventListener('input',renderSongOptions);
+$('songSearch').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const first=searchMatches()[0];if(first){e.preventDefault();$('song').value=first.id;chooseSong();}
+  }
+});
+$('song').onchange=()=>chooseSong();
+$('variant').onchange=()=>{closeCurrent();version=$('variant').value;updateSongUrl(track.id,version);updateClock();void load()};
+$('shareSong').addEventListener('click',async()=>{
+  if(!track)return;
+  const copied=await copySongUrl(track.id,version);
+  status(copied?'Ссылка на песню скопирована!':'Если ссылка не скопировалась, выдели её в появившемся окне.');
+});
 $('play').onclick=async()=>{if(!ready)return;try{await mixer.play();$('play').textContent='▶ Играет';startTick();status('Воспроизведение')}catch(err){status('Не удалось воспроизвести: '+err.message)}};
 $('pause').onclick=()=>{mixer.pause();$('play').textContent='▶ Продолжить';updateClock()};$('restart').onclick=async()=>{await mixer.seek(0);updateClock();if(mixer.playing)startTick()};$('seek').oninput=async()=>{await mixer.seek(mixer.duration*Number($('seek').value)/1000);updateClock();if(mixer.playing)startTick()};$('master').oninput=()=>{$('masterLabel').textContent=$('master').value+'%';if(ready)mixer.setMaster(Number($('master').value)/100)};
-for(let i=1;i<=8;i++){let e=document.createElement('span');e.className='beat';e.textContent=i;$('digits').append(e)}for(const t of allTracks){const o=document.createElement('option');o.value=t.id;o.textContent=t.title;$('song').append(o)}
-if(allTracks.length)chooseSong();else{status('Пока нет песен с stems или stems_full. Добавь дорожки в настройки песни — микшер покажет их автоматически.');$('stemCount').textContent='0 дорожек';}
+for(let i=1;i<=8;i++){let e=document.createElement('span');e.className='beat';e.textContent=i;$('digits').append(e)}
+const initialTrack=allTracks.find(t=>t.id===requestedSongId())||allTracks[0]||null;
+if(initialTrack){
+  // Сначала список, затем выбор песни из ссылки. Воспроизведение запускается только по нажатию.
+  $('song').value=initialTrack.id;
+  renderSongOptions();
+  $('song').value=initialTrack.id;
+  chooseSong(requestedVersion());
+}else{
+  renderSongOptions();
+  status('Пока нет песен с stems или stems_full. Добавь дорожки в настройки песни — микшер покажет их автоматически.');
+  $('stemCount').textContent='0 дорожек';
+}
 </script></body></html>

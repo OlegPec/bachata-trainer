@@ -56,7 +56,7 @@ button{cursor:pointer;border:0;border-radius:11px;padding:11px 17px;background:v
 <main>
   <header class="header">
     <div><h1>🎵 Bachata Trainer</h1><div class="sub">Режим обучения · треки уже настроены</div></div>
-    <div class="header-right"><span class="pill">Обучение</span><a href="mixer.html">🎚 Микшер</a><a href="exam.html">🏆 Экзамен</a></div>
+    <div class="header-right"><span class="pill">Обучение</span><a href="mixer.html">🎚 Микшер</a><a href="exam.html">🏆 Экзамен</a><a href="admin.html" title="Открыть отдельную страницу для разметки">⚙ Разметка</a></div>
   </header>
   <div class="layout">
     <aside class="panel">
@@ -78,6 +78,7 @@ button{cursor:pointer;border:0;border-radius:11px;padding:11px 17px;background:v
       <section class="panel">
         <div class="player-head">
           <div><h2 class="player-title" id="selectedName">Выбери песню</h2><div class="tags" id="tags"></div></div>
+          <button type="button" class="secondary" id="shareSong" disabled title="Скопировать ссылку на выбранную песню">🔗 Поделиться</button>
         </div>
         <div class="version-row">
           <label for="versionSelect">Версия записи</label>
@@ -135,6 +136,56 @@ const V=window.BachataAudioVariants;
 const SS=window.BachataSongSections;
 const ST=window.BachataSectionTimeline;
 const sectionTimeline=ST.create($('sectionTimeline'));
+// Ссылка содержит только ID песни и необязательную версию: музыка и настройки остаются в каталоге.
+function requestedSongId(){
+  const params=new URLSearchParams(location.search);
+  return params.get('song')||params.get('track')||'';
+}
+function requestedVersion(){return new URLSearchParams(location.search).get('variant')||'';}
+function canonicalVariant(raw){
+  return ({short:'file',full:'file_full',guitar:'file_guitar',full_guitar:'file_full_guitar'})[raw]||raw;
+}
+function linkVariant(key){
+  return ({file:'short',file_full:'full',file_guitar:'guitar',file_full_guitar:'full_guitar'})[key]||'short';
+}
+function songUrl(file, songId, variant){
+  const url=new URL(file,location.href);
+  url.searchParams.set('song',songId);
+  if(variant && variant!=='short')url.searchParams.set('variant',variant);
+  else url.searchParams.delete('variant');
+  url.hash='';return url;
+}
+function updateSongUrl(songId,variant){
+  if(!songId)return;
+  if(location.protocol!=='file:'){
+    const next=songUrl(location.href,songId,variant);
+    try{history.replaceState(null,'',next.pathname+next.search+next.hash)}catch(_){}
+  }
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const source=a.getAttribute('href');
+    const pathname=new URL(source,location.href).pathname;
+    if(!['mixer.html','index.html'].includes(pathname.split('/').pop()))return;
+    // Не меняем ссылки на результат, экзамен и админку.
+    a.href=songUrl(source,songId,variant).href;
+  });
+}
+async function copySongUrl(songId,variant){
+  if(!songId)return false;
+  // Локально создаём ссылку на опубликованный GitHub Pages, не на file://.
+  const source=location.protocol==='file:'
+    ? new URL('index.html','https://OlegPec.github.io/bachata-trainer/').href
+    : location.href;
+  const url=songUrl(source,songId,variant).href;
+  try{await navigator.clipboard.writeText(url);return true;}catch(_){}
+  // Резервный способ для браузеров без доступа к Clipboard API.
+  const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';
+  document.body.append(field);field.select();
+  let done=false;try{done=document.execCommand('copy')}catch(_){}
+  field.remove();
+  if(!done)window.prompt('Скопируй публичную ссылку на песню:',url);
+  return done;
+}
+
 const tracks=(Array.isArray(window.BACHATA_TRACKS)?window.BACHATA_TRACKS:[]).filter(t=>t&&t.id&&t.title&&t.file&&Number(t.bpm)>0&&Number.isFinite(Number(t.offset)));
 let selected=null, activeVariant='file', playbackTrack=null, frame=null, pendingSwap=null, loadVersion=0;
 function fmt(s){if(!Number.isFinite(s))return'00:00';s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
@@ -236,6 +287,7 @@ function loadVariant(key,keepPosition){
  const wasPlaying=keepPosition&&!audio.paused&&!audio.ended;
  clearAnimation();audio.pause();
  activeVariant=key;
+ updateSongUrl(selected.id,linkVariant(activeVariant));
  playbackTrack=V.timing(selected,activeVariant);
  const newOffset=Number(playbackTrack.offset);
  const targetTime=keepPosition?Math.max(0,previousTime-oldOffset+newOffset):0;
@@ -256,10 +308,16 @@ function choose(t,preferredKey='file'){
  const chips=[t.bpm+' BPM','Offset '+Number(t.offset).toFixed(2)+' с',t.ready?'✓ Размечен':'Разметку нужно проверить'];
  $('selectedName').textContent=t.title;
  $('tags').replaceChildren(...chips.map((text,i)=>{const e=document.createElement('span');e.className='chip'+(i===2?(t.ready?' success':' warning'):'');e.textContent=text;return e}));
+  $('shareSong').disabled=false;
  const key=preferredKey!=='all'&&V.has(t,preferredKey)?preferredKey:'file';
  loadVariant(key,false);
  renderList();
 }
+$('shareSong').addEventListener('click',async()=>{
+  if(!selected)return;
+  const copied=await copySongUrl(selected.id,linkVariant(activeVariant));
+  setStatus(copied?'Ссылка на песню скопирована!':'Если ссылка не скопировалась, выдели её в появившемся окне.');
+});
 $('search').addEventListener('input',renderList);
 $('catalogFilter').addEventListener('change',()=>{
  const key=$('catalogFilter').value;
@@ -303,7 +361,10 @@ audio.addEventListener('loadedmetadata',async()=>{
 audio.addEventListener('error',()=>{if(!selected)return;clearAnimation();setStatus('Не найден или не читается MP3: audio/'+(playbackTrack?.file||selected.file));$('play').disabled=true});
 audio.addEventListener('ended',()=>{clearAnimation();render();$('phase').textContent='ПЕСНЯ ЗАВЕРШЕНА';setStatus('Трек закончился.')});
 audio.addEventListener('pause',clearAnimation);
-renderList();if(tracks.length)choose(tracks[0]);else{setStatus('Нет треков. Добавь песни в tracks.js.');displayPlaceholder('Список песен пуст')}
+renderList();
+const fromUrl=tracks.find(t=>t.id===requestedSongId());
+if(tracks.length)choose(fromUrl||tracks[0],canonicalVariant(requestedVersion()));
+else{setStatus('Нет треков. Добавь песни в tracks.js.');displayPlaceholder('Список песен пуст')}
 </script>
 </body>
 </html>
